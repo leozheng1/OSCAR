@@ -1,0 +1,48 @@
+{
+  "paper": "Trajectory-Optimized Offline Reinforcement Learning for Short-Video Adaptive Bitrate Streaming (ChinaMM 2026)",
+  "environment": {
+    "player_num": 5,
+    "throughput_window_k": 5,
+    "bitrate_levels_kbps": [750, 1200, 1850],
+    "chunk_duration_sec": 1.0,
+    "pause_duration_ms": 250.0,
+    "num_actions": 16,
+    "rebuffer_penalty_mu": 1.85,
+    "waste_penalty_nu": 0.5
+  },
+  "trajectory_optimization": {
+    "conservative_buffer_threshold_sec": 1.0,
+    "enable_qoe_opt": true,
+    "enable_bw_opt": true,
+    "enable_safety_rollback": true
+  },
+  "model": {
+    "input_dim": 52,
+    "num_actions": 16,
+    "encoder_dim": 128,
+    "lstm_hidden": 128,
+    "num_lstm_layers": 2,
+    "backbone_dim": 256,
+    "critic_hidden": 256,
+    "policy_hidden": 256,
+    "num_atoms": 51,
+    "v_min": -100.0,
+    "v_max": 100.0
+  },
+  "training": {
+    "sequence_length": 20,
+    "discount_gamma": 0.99,
+    "optimizer": "adam",
+    "lr_init": 1e-4,
+    "lr_min": 1e-6,
+    "lr_schedule": "cosine",
+    "grad_clip_norm": 1.0,
+    "tau_soft": 0.005,
+    "batch_size": 64,
+    "total_gradient_updates": 200000,
+    "crr_weighting": "binary",
+    "crr_beta": 1.0,
+    "crr_max_weight": 20.0,
+    "use_ln_shaping": true
+  }
+}

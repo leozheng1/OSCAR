@@ -1,0 +1,13 @@
+{
+  "provenance": "measured_https_goodput",
+  "source_url": "https://media.w3.org/2010/05/bunny/trailer.mp4",
+  "started_at_utc": "2026-11-12T08:15:47.552544+00:00",
+  "duration_seconds": 3.077999999979511,
+  "bytes_received": 33554432,
+  "request_count": 4,
+  "sample_interval_seconds": 1,
+  "read_size_bytes": 16384,
+  "trace_sha256": "ce04ac7948ac1f94322ca0084f79f44ab496d0d90e0efda9c30783944369770c",
+  "method": "HTTPS response bytes bucketed by monotonic read-completion time; TLS and request gaps included",
+  "limitation": "Application goodput on this connection, not a calibrated link-capacity measurement"
+}
